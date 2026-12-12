@@ -12,6 +12,7 @@ package:
     - "Michael Rogenmoser <michaero@iis.ee.ethz.ch>"
 
 dependencies:
+  lunella_dft: { git: "git@github.com:persimmonsai/lunella-dft.git", rev: v1.4-release }  # bistgen
   common_cells:       { git: "https://github.com/pulp-platform/common_cells.git",       version: 1.28.0 }
   tech_cells_generic: { git: "https://github.com/pulp-platform/tech_cells_generic.git", version: 0.2.11 }
   axi:                { git: "https://github.com/pulp-platform/axi.git",                version: 0.39.1 }
@@ -30,12 +31,20 @@ sources:
   - src/snitch_icache_l0.sv
   - src/snitch_icache_refill.sv
   - src/snitch_icache_lfsr.sv
-  - src/snitch_icache_lookup_parallel.sv
+  - target: not(dft)  # bistgen-orig:   - src/snitch_icache_lookup_parallel.sv
+    files: [src/snitch_icache_lookup_parallel.sv]  # bistgen
+  - target: dft  # bistgen
+    files:  # bistgen
+      - bistgen/src/snitch_icache_lookup_parallel.sv  # bistgen
   - src/snitch_icache_lookup_serial.sv
   # Level 2
   - src/snitch_icache_handler.sv
   # Level 3
-  - src/snitch_icache.sv
+  - target: not(dft)  # bistgen-orig:   - src/snitch_icache.sv
+    files: [src/snitch_icache.sv]  # bistgen
+  - target: dft  # bistgen
+    files:  # bistgen
+      - bistgen/src/snitch_icache.sv  # bistgen
   - src/snitch_read_only_cache.sv
   - target: test
     files:

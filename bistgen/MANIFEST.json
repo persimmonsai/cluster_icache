@@ -1,0 +1,22 @@
+{
+ "package": "cluster_icache",
+ "pin": "f8d661ec7a68c3fa0df2240b40734c75e76c3f0c",
+ "base": "f8d661ec7a68c3fa0df2240b40734c75e76c3f0c",
+ "map_sha256": "ddf38ef1c746f0a34a72eae3821dfa0feeb7117d8944f13ba2c03b68e2dbd303",
+ "lunella_dft": "c3a25574348f8c80ef67f452dc2d9013a65ad3c9",
+ "files": [
+  {
+   "source": "src/snitch_icache.sv",
+   "source_sha256": "ec91e1f826d6130ed699775e8ba970087467583310c589f9a3a189df2f494232",
+   "generated": "bistgen/src/snitch_icache.sv",
+   "generated_sha256": "9f56f2153ae6aa3b2f7a24055ce068da0f9feacd5d60f60dd0f021f8dbd34047"
+  },
+  {
+   "source": "src/snitch_icache_lookup_parallel.sv",
+   "source_sha256": "5f8099c3116f71b362687bdc6005271f8077ac6be10c28c7e73f3cdfec7b7636",
+   "generated": "bistgen/src/snitch_icache_lookup_parallel.sv",
+   "generated_sha256": "f74423e57a4bf08134498913284a46f7094196a91eabf849e5ceeb38cbf7a8bc"
+  }
+ ],
+ "dropped_wrappers": []
+}
